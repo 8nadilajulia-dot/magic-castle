@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1f1235 0%, #0d0718 100%);
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-container canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  box-shadow: 0 0 40px rgba(255, 110, 199, 0.25), 0 0 0 3px #3b2063;
+  border-radius: 6px;
+}
+
+/* Mobile Touch Controls Overlay */
+.mobile-controls {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  padding: 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.mobile-controls.hidden {
+  display: none;
+}
+
+.dpad-group,
+.action-group {
+  display: flex;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.touch-btn {
+  font-family: 'Press Start 2P', monospace;
+  color: #fff;
+  background: rgba(34, 17, 63, 0.72);
+  border: 3px solid rgba(255, 215, 0, 0.85);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.06s ease, background 0.06s ease;
+}
+
+.dir-btn {
+  width: 66px;
+  height: 66px;
+  font-size: 22px;
+}
+
+.jump-btn {
+  width: 96px;
+  height: 66px;
+  font-size: 12px;
+  background: rgba(233, 30, 99, 0.78);
+  border-color: #ffd700;
+}
+
+.touch-btn.active,
+.touch-btn:active {
+  transform: translateY(3px);
+  background: rgba(255, 105, 180, 0.9);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 640px) {
+  .dir-btn {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+  }
+
+  .jump-btn {
+    width: 84px;
+    height: 56px;
+    font-size: 10px;
+  }
+
+  .mobile-controls {
+    bottom: 12px;
+    padding: 0 14px;
+  }
+}
