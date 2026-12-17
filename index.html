@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MAGIC CASTLE: Princess Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="game-container"></div>
+
+    <!-- Mobile Virtual Controls Overlay (shown during gameplay on touch/small screens or toggleable) -->
+    <div id="mobile-controls" class="mobile-controls hidden" aria-label="Kontrol Sentuh">
+      <div class="dpad-group">
+        <button id="btn-left" class="touch-btn dir-btn" type="button" aria-label="Kiri">◀</button>
+        <button id="btn-right" class="touch-btn dir-btn" type="button" aria-label="Kanan">▶</button>
+      </div>
+      <div class="action-group">
+        <button id="btn-jump" class="touch-btn jump-btn" type="button" aria-label="Lompat">JUMP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phaser 3 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+
+  <!-- Game Modules -->
+  <script src="src/audio.js"></script>
+  <script src="src/textures.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/scenes/BootScene.js"></script>
+  <script src="src/scenes/MenuScene.js"></script>
+  <script src="src/scenes/LevelSelectScene.js"></script>
+  <script src="src/scenes/HowToPlayScene.js"></script>
+  <script src="src/scenes/SettingsScene.js"></script>
+  <script src="src/scenes/GameScene.js"></script>
+  <script src="src/scenes/ResultScene.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
